@@ -1,259 +1,267 @@
 'use client';
 
 import { useActionState } from 'react';
-import { createMeeting, type State } from '@/lib/actions';
+import { createMeeting, type State } from '@/app/lib/actions';
+import Link from "next/link";
 
-const initialState: State = { message: null, errors: {} };
-
-export default function CreateProjectForm() {
-  const [state, formAction, isPending] = useActionState(createMeeting, initialState);
+export default function NewMeetingPage() {
+  const initialState: State = { message: null, errors: {} };
+  const [state, formAction, isPending] = useActionState(
+    createMeeting,
+    initialState
+  );
 
   return (
-    <form action={formAction} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-      <div>
-        <label htmlFor="date" className="mb-2 block text-sm font-medium text-slate-700">
-           Date
-        </label>
-        <input
-          id="date"
-          name="date"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="date-error"
-          required
-        />
-        <div id="date-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.date?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
+    <main className="min-h-screen bg-slate-100 px-4 py-8">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-300 bg-white p-8 shadow-xl">
+        <div className="mb-6 flex items-center justify-between">
+        <h1 className="mb-6 text-3xl font-extrabold text-blue-950">
+          Create Meeting
+        </h1>
+          <Link
+            href="/meetings"
+            className="text-sm font-semibold text-blue-950 hover:underline"
+          >
+            &larr; Back to Meetings
+          </Link>
         </div>
-      </div>
-      <div>
-        <label htmlFor="meetingType" className="mb-2 block text-sm font-medium text-slate-700">
-           MeetingType
-        </label>
-        <input
-          id="meetingType"
-          name="meetingType"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="meetingType-error"
-          required
-        />
-        <div id="meetingType-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.meetingType?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="presiding" className="mb-2 block text-sm font-medium text-slate-700">
-           Presiding
-        </label>
-        <input
-          id="presiding"
-          name="presiding"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="presiding-error"
-          required
-        />
-        <div id="presiding-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.presiding?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="conducting" className="mb-2 block text-sm font-medium text-slate-700">
-           Conducting
-        </label>
-        <input
-          id="conducting"
-          name="conducting"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="conducting-error"
-          required
-        />
-        <div id="conducting-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.conducting?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="announcements" className="mb-2 block text-sm font-medium text-slate-700">
-           Announcements
-        </label>
-        <input
-          id="announcements"
-          name="announcements"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="announcements-error"
-          required
-        />
-        <div id="announcements-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.announcements?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="openingHymn" className="mb-2 block text-sm font-medium text-slate-700">
-           Opening Hymn
-        </label>
-        <input
-          id="openingHymn"
-          name="openingHymn"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="openingHymn-error"
-          required
-        />
-        <div id="date-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.date?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="openingPrayer" className="mb-2 block text-sm font-medium text-slate-700">
-           Opening Prayer
-        </label>
-        <input
-          id="openingPrayer"
-          name="openingPrayer"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="openingPrayer-error"
-          required
-        />
-        <div id="openingPrayer-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.openingPrayer?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="wardBusiness" className="mb-2 block text-sm font-medium text-slate-700">
-           Ward Business
-        </label>
-        <input
-          id="wardBusiness"
-          name="wardBusiness"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="wardBusiness-error"
-          required
-        />
-        <div id="wardBusiness-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.wardBusiness?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="stakeBusiness" className="mb-2 block text-sm font-medium text-slate-700">
-           Stake Business
-        </label>
-        <input
-          id="stakeBusiness"
-          name="stakeBusiness"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="stakeBusiness-error"
-          required
-        />
-        <div id="stakeBusiness-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.stakeBusiness?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="sacramentHymn" className="mb-2 block text-sm font-medium text-slate-700">
-           Sacrament Hymn
-        </label>
-        <input
-          id="sacramentHymn"
-          name="sacramentHymn"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="sacramentHymn-error"
-          required
-        />
-        <div id="sacramentHymn-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.sacramentHymn?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="speakers" className="mb-2 block text-sm font-medium text-slate-700">
-           Speakers
-        </label>
-        <input
-          id="speakers"
-          name="speakers"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="speakers-error"
-          required
-        />
-        <div id="speakers-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.speakers?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="closingHymn" className="mb-2 block text-sm font-medium text-slate-700">
-           Closing Hymn
-        </label>
-        <input
-          id="closingHymn"
-          name="closingHymn"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="closingHymn-error"
-          required
-        />
-        <div id="closingHymn-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.closingHymn?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
-      <div>
-        <label htmlFor="closingPrayer" className="mb-2 block text-sm font-medium text-slate-700">
-           Closing Prayer
-        </label>
-        <input
-          id="closingPrayer"
-          name="closingPrayer"
-          type="text"
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none ring-blue-500 focus:ring-2"
-          aria-describedby="closingPrayer-error"
-          required
-        />
-        <div id="closingPrayer-error" aria-live="polite" aria-atomic="true">
-          {state.errors?.closingPrayer?.map((error: string) => (
-            <p className="mt-1 text-sm text-red-600" key={error}>{error}</p>
-          ))}
-        </div>
-      </div>
 
-      {state.message ? <p className="text-sm text-red-600">{state.message}</p> : null}
+        <form action={formAction} className="space-y-5">
+          {/* Date & Meeting Type */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="date" className="block text-sm font-semibold text-slate-700">
+                Date
+              </label>
+              <input
+                id="date"
+                name="date"
+                type="date"
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.date && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.date[0]}</p>
+              )}
+            </div>
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        {isPending ? 'Saving...' : 'Save Meeting'}
-      </button>
-    </form>
+            <div>
+              <label htmlFor="meetingType" className="block text-sm font-semibold text-slate-700">
+                Meeting Type
+              </label>
+              <select
+                id="meetingType"
+                name="meetingType"
+                defaultValue="sacrament"
+                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+              >
+                <option value="regular">Regular</option>
+                <option value="testimony">Testimony</option>
+                <option value="stake">Stake</option>
+                <option value="general">General</option>
+                <option value="special">Special</option>
+              </select>
+              {state.errors?.meetingType && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.meetingType[0]}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Presiding & Conducting */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="presiding" className="block text-sm font-semibold text-slate-700">
+                Presiding
+              </label>
+              <input
+                id="presiding"
+                name="presiding"
+                type="text"
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.presiding && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.presiding[0]}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="conducting" className="block text-sm font-semibold text-slate-700">
+                Conducting
+              </label>
+              <input
+                id="conducting"
+                name="conducting"
+                type="text"
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.conducting && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.conducting[0]}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Announcements */}
+          <div>
+            <label htmlFor="announcements" className="block text-sm font-semibold text-slate-700">
+              Announcements <span className="font-normal text-slate-500">(one per line)</span>
+            </label>
+            <textarea
+              id="announcements"
+              name="announcements"
+              rows={3}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+            {state.errors?.announcements && (
+              <p className="mt-1 text-xs text-red-600">{state.errors.announcements[0]}</p>
+            )}
+          </div>
+
+          {/* Opening Hymn & Opening Prayer */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="openingHymn" className="block text-sm font-semibold text-slate-700">
+                Opening Hymn (Number)
+              </label>
+              <input
+                id="openingHymn"
+                name="openingHymn"
+                type="number"
+                required
+                placeholder="e.g. 2"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.openingHymn && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.openingHymn[0]}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="openingPrayer" className="block text-sm font-semibold text-slate-700">
+                Opening Prayer
+              </label>
+              <input
+                id="openingPrayer"
+                name="openingPrayer"
+                type="text"
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.openingPrayer && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.openingPrayer[0]}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Ward & Stake Business Checkboxes */}
+          <div className="flex flex-wrap gap-6 pt-1">
+            <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+              <input
+                type="checkbox"
+                name="stakeBusiness"
+                className="h-4 w-4 rounded border-slate-300 text-blue-950"
+              />
+              Stake Business
+            </label>
+          </div>
+
+          {/* Sacrament Hymn */}
+          <div>
+            <label htmlFor="sacramentHymn" className="block text-sm font-semibold text-slate-700">
+              Sacrament Hymn (Number)
+            </label>
+            <input
+              id="sacramentHymn"
+              name="sacramentHymn"
+              type="number"
+              required
+              placeholder="e.g. 169"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+            {state.errors?.sacramentHymn && (
+              <p className="mt-1 text-xs text-red-600">{state.errors.sacramentHymn[0]}</p>
+            )}
+          </div>
+
+          {/* Speakers */}
+          <div>
+            <label htmlFor="speakers" className="block text-sm font-semibold text-slate-700">
+              Speakers <span className="font-normal text-slate-500">(one per line)</span>
+            </label>
+            <textarea
+              id="speakers"
+              name="speakers"
+              rows={3}
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+            {state.errors?.speakers && (
+              <p className="mt-1 text-xs text-red-600">{state.errors.speakers[0]}</p>
+            )}
+          </div>
+
+          {/* Closing Hymn & Closing Prayer */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="closingHymn" className="block text-sm font-semibold text-slate-700">
+                Closing Hymn (Number)
+              </label>
+              <input
+                id="closingHymn"
+                name="closingHymn"
+                type="number"
+                required
+                placeholder="e.g. 152"
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.closingHymn && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.closingHymn[0]}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="closingPrayer" className="block text-sm font-semibold text-slate-700">
+                Closing Prayer
+              </label>
+              <input
+                id="closingPrayer"
+                name="closingPrayer"
+                type="text"
+                required
+                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900"
+              />
+              {state.errors?.closingPrayer && (
+                <p className="mt-1 text-xs text-red-600">{state.errors.closingPrayer[0]}</p>
+              )}
+            </div>
+          </div>
+
+          {state.message && (
+            <p
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700"
+            >
+              {state.message}
+            </p>
+          )}
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <Link
+              href="/meetings"
+              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              disabled={isPending}
+              className="cursor-pointer rounded-lg bg-blue-950 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-50"
+            >
+              {isPending ? 'Creating...' : 'Create Meeting'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
 import { useDebouncedCallback } from 'use-debounce';
+import { useSession } from 'next-auth/react';
 
 export function MeetingSearch() {
   const searchParams = useSearchParams();

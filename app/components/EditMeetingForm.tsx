@@ -1,16 +1,19 @@
 'use client';
 
 import { useActionState } from 'react';
-import { updateMeeting, type State } from '@/lib/actions';
-import type { SacramentMeeting } from '@/lib/types';
+import { updateMeeting, type State } from '@/app/lib/actions';
+import type { SacramentMeeting } from '@/app/lib/types';
+import { useSession } from 'next-auth/react';
 
 export default function EditMeetingForm({ meeting }: { meeting: SacramentMeeting }) {
   const initialState: State = { message: null, errors: {} };
   const updateMeetingWithId = updateMeeting.bind(null, meeting.id);
   const [state, formAction, isPending] = useActionState(updateMeetingWithId, initialState);
+  const { data: session } = useSession();
 
   return (
     <form action={formAction} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+      <span>{session?.user?.name}</span>
       <div>
         <label htmlFor="date" className="mb-2 block text-sm font-medium text-slate-700">
           Date
@@ -29,8 +32,6 @@ export default function EditMeetingForm({ meeting }: { meeting: SacramentMeeting
           ))}
         </div>
       </div>
-
-      {/* Mismos 12 campos restantes con defaultValue={meeting.campo} y su {state.errors?.campo?.map(...)} */}
 
       {state.message ? <p className="text-sm text-red-600">{state.message}</p> : null}
 

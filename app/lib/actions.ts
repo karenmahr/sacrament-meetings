@@ -8,10 +8,40 @@ import {
   updateMeeting as dbUpdateMeeting,
   deleteMeeting as dbDeleteMeeting,
 } from './meetings-db';
+import { signIn } from '@/auth';
+import { AuthError } from 'next-auth';
+import { auth } from '@/auth';
+
+async function requireAuth() {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error('Unauthorized: You must be signed in.');
+  }
+  return session.user;
+}
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  try {
+    await signIn('credentials', formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case 'CredentialsSignin':
+          return 'Invalid email or password.';
+        default:
+          return 'Something went wrong.';
+      }
+    }
+    throw error; // re-throw so Next.js handles redirects correctly
+  }
+}
 
 const MeetingFormSchema = z.object({
       date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      meetingType: z.enum(['sacrament', 'ward', 'stake']),
+      meetingType: z.enum(['regular', 'testimony', 'stake', 'general', 'special']),
       presiding: z.string().max(100),
       conducting: z.string().max(100),
       announcements: z.array(z.string().max(200)),
@@ -25,27 +55,36 @@ const MeetingFormSchema = z.object({
       closingPrayer: z.string()
 });
 
+function splitLines(value: FormDataEntryValue | null): string[] {
+  if (typeof value !== 'string' || !value.trim()) return [];
+  return value
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
 function parseMeetingFormData(formData: FormData) {
   const raw={
     date: formData.get('date'),
     meetingType: formData.get('meetingType'),
     presiding: formData.get('presiding'),
     conducting: formData.get('conducting'),
-    announcements: formData.get('announcements'),
-    openingHymn: formData.get('openingHymn'),
+    announcements: splitLines(formData.get('announcements')),
+    openingHymn: Number(formData.get('openingHymn')),
     openingPrayer: formData.get('openingPrayer'),
-    wardBusiness: formData.get('wardBusiness'),
-    stakeBusiness: formData.get('stakeBusiness'),
-    sacramentHymn: formData.get('sacramentHymn'),
-    speakers: formData.get('speakers'),
-    closingHymn: formData.get('closingHymn'),
-    closingPrayer: formData.get('closingPrayer')
+    wardBusiness: formData.get('wardBusiness') === 'on',
+    stakeBusiness: formData.get('stakeBusiness') === 'on',
+    sacramentHymn: Number(formData.get('sacramentHymn')),
+    speakers: splitLines(formData.get('speakers')),
+    closingHymn: Number(formData.get('closingHymn')),
+    closingPrayer: formData.get('closingPrayer'),
   };
   return MeetingFormSchema.safeParse(raw);
 }
 
 export async function createMeeting(prevState: State, formData: FormData): Promise<State>{
-const parsed = parseMeetingFormData(formData); // o la validación de tus datos
+  await requireAuth();
+  const parsed = parseMeetingFormData(formData); // o la validación de tus datos
 
   if (!parsed.success) {
     return {
@@ -60,7 +99,6 @@ const parsed = parseMeetingFormData(formData); // o la validación de tus datos
     console.error('Error creating meeting:', error);
     throw new Error('Failed to create meeting.');
   }
-
   revalidatePath('/meetings');
   redirect('/meetings');
 }
@@ -70,6 +108,7 @@ export async function updateMeeting(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  await requireAuth();
   const parsed = parseMeetingFormData(formData);
 
   if (!parsed.success) {
@@ -85,12 +124,12 @@ export async function updateMeeting(
     console.error('Error updating meeting:', error);
     throw new Error('Failed to update meeting.');
   }
-
   revalidatePath('/meetings');
   redirect('/meetings');
 }
 
 export async function deleteMeeting(id: string) {
+  await requireAuth();
   try {
     await dbDeleteMeeting(id);
   } catch (error) {

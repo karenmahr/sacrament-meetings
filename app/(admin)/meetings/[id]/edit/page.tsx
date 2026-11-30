@@ -1,29 +1,29 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getMeetingById } from '@/lib/meetings-db';
-import EditMeetingForm from '@/components/EditMeetingForm';
-import { Suspense } from 'react';
+import { getMeetingById } from '@/app/lib/meetings-db';
 
-
-async function EditMeetingContent({
-  params,
-}: {
+type Props = {
   params: Promise<{ id: string }>;
-}) {
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const meeting = await getMeetingById(Number(id));
+  const meeting = await getMeetingById(id);
 
   if (!meeting) {
-    notFound();
+    return {
+      title: 'Meeting Not Found',
+      description: 'The requested sacrament meeting record could not be found.',
+    };
   }
 
-  return <EditMeetingForm meeting={meeting} />;
+return {
+    title: `Meeting - ${meeting.date}`, 
+    description: `Sacrament meeting minutes and program details.`,
+  };
 }
 
-export default function EditMeetingPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function EditMeetingPage() {
   return (
     <Suspense fallback={<p>Loading meeting...</p>}>
       <EditMeetingContent params={params} />

@@ -1,4 +1,4 @@
-import type {SacramentMeeting} from '../lib/types';
+import type {SacramentMeeting} from '@/app/lib/types';
 import Link from 'next/link';
 
 interface MeetingCardProps{

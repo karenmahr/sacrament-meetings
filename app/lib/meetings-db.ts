@@ -86,7 +86,7 @@ export async function createMeeting(data: { date: string; meetingType: string; p
     ) VALUES (
       ${data.date}, ${data.meetingType}, ${data.presiding}, ${data.conducting}, ${data.announcements},
       ${data.openingHymn}, ${data.openingPrayer}, ${data.wardBusiness}, ${data.stakeBusiness},
-      ${data.sacramentHymn}, ${data.speakers}, ${data.closingHymn}, ${data.closingPrayer}
+      ${data.sacramentHymn}, ${JSON.stringify(data.speakers)}, ${data.closingHymn}, ${data.closingPrayer}
     )`;
 }
 
@@ -109,9 +109,31 @@ export async function updateMeeting(id: number | string, data: { date: string; m
     WHERE id = ${id}`;
 }
 
-
 export async function deleteMeeting(id: string){
  const sql = neon(process.env.DATABASE_URL!);
   await sql`DELETE FROM meetings WHERE id = ${id}`;
 }
 
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  password: string;
+  role?: string;
+};
+
+export async function getUserByEmail(email: string): Promise<User | null> {
+  try {
+    const rows = await sql`
+      SELECT id, name, email, password, role
+      FROM users
+      WHERE LOWER(email) = LOWER(${email.trim()})
+      LIMIT 1
+    `;
+
+    return (rows[0] as User) ?? null;
+  } catch (error) {
+    console.error('Error fetching user by email:', error);
+    throw new Error('Failed to fetch user.');
+  }
+}

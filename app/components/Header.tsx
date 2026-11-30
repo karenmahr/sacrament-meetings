@@ -1,15 +1,20 @@
 import Link from 'next/link'; 
 import NavLinks from './NavLinks';
 import { Suspense } from "react";
+import { auth } from '@/auth';
 
-async function getCurrentYear() {
-    "use cache";
-
-    return new Date().getFullYear();
+export function getFormattedDate(): string {
+  return new Date().toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }
 
-export default function Header() { 
-     const year = getCurrentYear()
+export default async function Header() { 
+    const session = await auth();
+    const user = session?.user;
+    const year = await getFormattedDate();
     
     return (
 <header className="sticky top-0 z-50 border-b border-slate-300 blue-950 backdrop-blur-md text-slate-100 transition-all">
@@ -19,7 +24,7 @@ export default function Header() {
       </div>
       <nav className="flex flex-wrap items-center justify-end gap-3 pt-2 ">
         <Suspense fallback={null}>
-          <NavLinks />
+          <NavLinks userName={session?.user?.name} />
         </Suspense>
   
       </nav>
